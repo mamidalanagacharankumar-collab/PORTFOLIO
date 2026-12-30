@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mamidala Naga Charan Kumar — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #374151;
+      --rule: #1f2937;
+      --accent: #2563eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 40px;
+      background: #eceff3;
+      color: var(--ink);
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      font-size: 8.75pt;
+      line-height: 1.32;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #111827;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .toolbar button.print-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .toolbar button.print-btn:hover { background: #1d4ed8; }
+    .toolbar a:hover { border-color: var(--accent); color: var(--accent); }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 10mm 13mm 9mm;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    .resume-header {
+      text-align: center;
+      margin-bottom: 8pt;
+    }
+
+    .resume-header h1 {
+      margin: 0 0 3pt;
+      font-size: 17.5pt;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .contact-row {
+      margin: 0 0 2pt;
+      font-size: 8.7pt;
+      color: var(--muted);
+    }
+
+    .links-row {
+      margin: 0;
+      font-size: 8.7pt;
+      font-weight: 600;
+    }
+
+    .sep {
+      margin: 0 6pt;
+      color: #9ca3af;
+      font-weight: 400;
+    }
+
+    /* Sections */
+    section { margin-bottom: 8.5pt; }
+    section:last-child { margin-bottom: 0; }
+
+    h2 {
+      margin: 0 0 4.5pt;
+      padding-bottom: 2pt;
+      border-bottom: 1pt solid var(--rule);
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    /* Education Rows */
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12pt;
+      margin-bottom: 4pt;
+    }
+    .edu-item:last-child { margin-bottom: 0; }
+
+    .edu-left strong {
+      display: block;
+      font-size: 9pt;
+    }
+    .edu-left span {
+      display: block;
+      font-style: italic;
+      font-size: 8.45pt;
+      color: var(--muted);
+    }
+
+    .edu-right {
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .edu-right strong {
+      display: block;
+      font-size: 8.7pt;
+      font-weight: 600;
+    }
+    .edu-right span {
+      display: block;
+      font-style: italic;
+      font-size: 8.3pt;
+      color: var(--muted);
+    }
+
+    /* Projects */
+    .project {
+      margin-bottom: 6pt;
+      break-inside: avoid;
+    }
+    .project:last-child { margin-bottom: 0; }
+
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+      margin-bottom: 1.5pt;
+    }
+
+    .proj-title {
+      font-size: 8.95pt;
+      font-weight: 700;
+    }
+
+    .proj-stack {
+      font-weight: 400;
+      font-style: italic;
+      font-size: 8.4pt;
+      color: var(--muted);
+    }
+
+    .proj-link {
+      font-size: 8.35pt;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    ul.bullets {
+      margin: 0;
+      padding-left: 14pt;
+    }
+
+    ul.bullets li {
+      margin-bottom: 1.4pt;
+      font-size: 8.4pt;
+      color: #1f2937;
+    }
+    ul.bullets li:last-child { margin-bottom: 0; }
+
+    /* Technical Skills */
+    .skill-row {
+      margin: 0 0 2.5pt;
+      font-size: 8.55pt;
+      color: #1f2937;
+    }
+    .skill-row:last-child { margin-bottom: 0; }
+    .skill-row strong { color: var(--ink); }
+
+    /* Print Styles — Exact 1-Page A4 PDF */
+    @page {
+      size: A4;
+      margin: 8.5mm 11mm;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: #ffffff;
+        font-size: 8.4pt;
+        line-height: 1.29;
+      }
+
+      .toolbar { display: none; }
+
+      .page {
+        width: auto;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+      }
+
+      a { color: #111827 !important; }
+    }
+
+    @media screen and (max-width: 820px) {
+      .page {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+      }
+      .edu-item,
+      .proj-head {
+        flex-direction: column;
+        gap: 1pt;
+      }
+      .edu-right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html">&larr; Back to Portfolio</a>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="page">
+    <!-- Header -->
+    <header class="resume-header">
+      <h1>Mamidala Naga Charan Kumar</h1>
+      <p class="contact-row">
+        <a href="tel:+919492209594">9492209594</a>
+        <span class="sep">|</span>
+        <a href="mailto:mamidalanagacharankumar@gmail.com">mamidalanagacharankumar@gmail.com</a>
+        <span class="sep">|</span>
+        Tenali, Andhra Pradesh, India
+      </p>
+      <p class="links-row">
+        <a href="https://www.linkedin.com/in/nagacharankumar-mamidala-7b369334a/" target="_blank" rel="noopener">LinkedIn</a>
+        <span class="sep">|</span>
+        <a href="https://github.com/mamidalanagacharankumar-collab" target="_blank" rel="noopener">GitHub</a>
+        <span class="sep">|</span>
+        <a href="https://github.com/mamidalanagacharankumar-collab/MY-PORTFOLIO-" target="_blank" rel="noopener">Portfolio</a>
+      </p>
+    </header>
+
+    <!-- Education -->
+    <section>
+      <h2>Education</h2>
+
+      <div class="edu-item">
+        <div class="edu-left">
+          <strong>Vignan&rsquo;s Lara Institute of Technology &amp; Science</strong>
+          <span>B.Tech in Computer Science and Engineering &mdash; CGPA: 7.88</span>
+        </div>
+        <div class="edu-right">
+          <strong>Vadlamudi, Andhra Pradesh</strong>
+          <span>2024 &ndash; Present</span>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-left">
+          <strong>Sri Chaitanya Junior College</strong>
+          <span>Intermediate (MPC) &mdash; Score: 830 / 1000</span>
+        </div>
+        <div class="edu-right">
+          <strong>Tenali, Andhra Pradesh</strong>
+          <span>2022 &ndash; 2024</span>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-left">
+          <strong>Dr. KKR Gowtham School</strong>
+          <span>Secondary School (SSC) &mdash; Score: 472 / 600</span>
+        </div>
+        <div class="edu-right">
+          <strong>Tenali, Andhra Pradesh</strong>
+          <span>2021 &ndash; 2022</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects (All 6 GitHub repos + Employee Management System) -->
+    <section>
+      <h2>Projects</h2>
+
+      <div class="project">
+        <div class="proj-head">
+          <div class="proj-title">
+            ArenaPulse &mdash; Gaming Tournament Management System
+            <span class="proj-stack"> | React, Vite, Node.js, Express, MySQL, JWT</span>
+          </div>
+          <a class="proj-link" href="https://github.com/mamidalanagacharankumar-collab/Gaming-Tournament-Simulation" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <ul class="bullets">
+          <li>Built a full-stack esports tournament platform for discovering, creating, managing, and joining gaming tournaments.</li>
+          <li>Implemented JWT authentication with bcrypt hashing, role-based access control, search/filters, and reusable React UI components.</li>
+          <li>Designed a normalized MySQL schema with views, indexes, and race-safe transactional seat locking to prevent overbooking.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="proj-head">
+          <div class="proj-title">
+            Employee Management System
+            <span class="proj-stack"> | Python, Flask, MySQL, SQL</span>
+          </div>
+        </div>
+        <ul class="bullets">
+          <li>Developed a web-based employee management application using Python Flask and MySQL for organizing employee records.</li>
+          <li>Implemented SQL operations across departments, attendance, payroll, and role management workflows.</li>
+          <li>Created database views and stored procedures to structure data and support efficient retrieval and maintenance.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="proj-head">
+          <div class="proj-title">
+            Chatbot / Chatbox Application
+            <span class="proj-stack"> | HTML, CSS, JavaScript</span>
+          </div>
+          <a class="proj-link" href="https://github.com/mamidalanagacharankumar-collab/chatbot" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <ul class="bullets">
+          <li>Developed an interactive web chatbot for handling customer-oriented queries and casual conversations in real time.</li>
+          <li>Implemented dynamic message rendering, automated welcome messages, typing indicators, and rule-based JS logic.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="proj-head">
+          <div class="proj-title">
+            Exploratory Data Analysis (Banking Dataset)
+            <span class="proj-stack"> | R, Data Analysis, Data Visualization</span>
+          </div>
+          <a class="proj-link" href="https://github.com/mamidalanagacharankumar-collab/Exploratory-Data-Analysis" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <ul class="bullets">
+          <li>Performed exploratory analysis on a banking dataset using R to uncover patterns and evaluate data quality.</li>
+          <li>Applied data inspection, summary statistics, missing-value analysis, and visualizations to derive actionable insights.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="proj-head">
+          <div class="proj-title">
+            Personal Portfolio Website
+            <span class="proj-stack"> | HTML, CSS, JavaScript</span>
+          </div>
+          <a class="proj-link" href="https://github.com/mamidalanagacharankumar-collab/MY-PORTFOLIO-" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <ul class="bullets">
+          <li>Designed and built a responsive personal portfolio featuring animated sections, project filtering, detail modals, and dark/light theme toggle.</li>
+          <li>Integrated interactive contact validation, one-click email copying, and direct links to all GitHub repositories and resume PDF.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="proj-head">
+          <div class="proj-title">
+            To-Do List Web Page
+            <span class="proj-stack"> | HTML, CSS</span>
+          </div>
+          <a class="proj-link" href="https://github.com/mamidalanagacharankumar-collab/TO-DO-LIST-" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <ul class="bullets">
+          <li>Built a clean static to-do list webpage emphasizing semantic HTML structure and organized task-layout styling.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="proj-head">
+          <div class="proj-title">
+            Amazon Clone
+            <span class="proj-stack"> | HTML, CSS</span>
+          </div>
+          <a class="proj-link" href="https://github.com/mamidalanagacharankumar-collab/Amazon-clone-project" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <ul class="bullets">
+          <li>Recreated an e-commerce homepage layout featuring structured navigation, hero banners, and multi-column product sections.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Technical Skills & Core Subjects -->
+    <section>
+      <h2>Technical Skills &amp; Core Coursework</h2>
+      <p class="skill-row"><strong>Programming Languages:</strong> C, C++, Java, Python, R, JavaScript</p>
+      <p class="skill-row"><strong>Core Computer Science:</strong> Data Structures &amp; Algorithms (DSA), Object-Oriented Programming (OOP), Design &amp; Analysis of Algorithms (DAA), Operating Systems (OS), Computer Networks (CN), Database Management Systems (DBMS), Machine Learning (ML)</p>
+      <p class="skill-row"><strong>Web Development:</strong> HTML5, CSS3, JavaScript, React (Vite), Node.js, Express.js, Python Flask, REST APIs, JWT Auth</p>
+      <p class="skill-row"><strong>Databases:</strong> SQL, MySQL (Views, Stored Procedures, Transactions)</p>
+      <p class="skill-row"><strong>Tools:</strong> Git, GitHub, Postman, Visual Studio Code</p>
+    </section>
+  </main>
+</body>
+</html>
